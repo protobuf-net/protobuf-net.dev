@@ -28,7 +28,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="protobuf-net.Reflection" Version="3.4.19" />
+    <PackageReference Include="protobuf-net.Reflection" Version="3.4.52" />
   </ItemGroup>
 
 </Project>
