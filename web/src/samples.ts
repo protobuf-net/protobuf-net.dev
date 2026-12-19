@@ -207,6 +207,48 @@ message Inventory {
 `,
   },
   {
+    id: 'editions-2026',
+    label: 'Editions 2026 — strict visibility, naming',
+    schema: `edition = "2026";
+
+package shipping;
+
+// edition 2026 changes defaults, not grammar. Everything is local to this
+// file unless marked 'export', and only a top-level type can be exported
+export message Parcel {
+  string tracking_id = 1;
+  int32 weight_grams = 2;
+  Size size = 3;
+
+  // nested, so local; marking it 'export' is an error in 2026
+  enum Size {
+    SIZE_UNSPECIFIED = 0;
+    SIZE_SMALL = 1;
+    SIZE_LARGE = 2;
+  }
+
+  // 2026 naming: beside 'weight_grams', a field called 'has_weight_grams'
+  // or 'weight_grams_value' is an error, and so is any field 'descriptor'
+}
+
+// the one exception: an enum may be exported from a local message that
+// reserves every field number, i.e. a message used purely as a namespace
+local message Carrier {
+  export enum Code {
+    CODE_UNSPECIFIED = 0;
+    CODE_POST = 1;
+    CODE_COURIER = 2;
+  }
+  reserved 1 to max;
+}
+
+message Shipment {
+  repeated Parcel parcels = 1;
+  Carrier.Code carrier = 2;
+}
+`,
+  },
+  {
     id: 'protogen-options',
     label: 'protobuf-net options — control the generated C#',
     schema: `syntax = "proto3";
